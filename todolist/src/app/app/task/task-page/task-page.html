@@ -1,0 +1,51 @@
+<div class="task-page">
+  <div class="filters-row">
+    <input
+      type="text"
+      placeholder="Rechercher une tâche..."
+      [formControl]="searchControl"
+      class="task-search">
+
+    <select
+      [formControl]="statusFilterControl"
+      class="status-filter"
+      (change)="onStatusFilterChange()">
+      <option value="all">Toutes</option>
+      <option value="pending">En attente</option>
+      <option value="completed">Terminée</option>
+    </select>
+  </div>
+
+  <div class="task-list-container">
+    <div class="task-list">
+      <app-task-item
+        *ngFor="let task of filteredTasks"
+        [task]="task"
+        (taskUpdated)="onTaskUpdated()"
+        (taskDeleted)="onTaskDeleted()">
+      </app-task-item>
+
+      <div *ngIf="filteredTasks === undefined || filteredTasks === null" class="no-task">
+        Aucune tâche trouvée
+      </div>
+    </div>
+  </div>
+  <div class="overlay" *ngIf="showTaskEdit" (click)="onCloseEditModal()"></div>
+
+  <div class="task-edit-modal" *ngIf="showTaskEdit">
+    <app-task-edit
+      type="new"
+      [cardTitle]="'Ajouter une tâche'"
+      (close)="onCloseEditModal()">
+    </app-task-edit>
+  </div>
+  <button class="floating-btn" (click)="onAddTask()">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="12" y1="5" x2="12" y2="19"></line>
+      <line x1="5" y1="12" x2="19" y2="12"></line>
+    </svg>
+  </button>
+</div>
+
+
+

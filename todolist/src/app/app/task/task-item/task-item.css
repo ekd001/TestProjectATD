@@ -1,0 +1,209 @@
+.task-item {
+  display: flex;
+  align-items: flex-start;
+  padding: 16px;
+  border-bottom: 1px solid #e0e0e0;
+  background-color: #fff;
+  transition: all 0.3s ease;
+  position: relative;
+  gap: 12px;
+}
+
+.task-item:hover {
+  background-color: #f8f9fa;
+}
+
+.task-item.completed {
+  background-color: #f8fff8;
+  opacity: 0.8;
+}
+
+.task-item.completed .task-title {
+  text-decoration: line-through;
+  color: #666;
+}
+
+.task-item.completed .task-description {
+  color: #888;
+}
+
+/* Checkbox */
+.task-checkbox {
+  position: relative;
+  margin-top: 4px;
+}
+
+.completion-checkbox {
+  opacity: 0;
+  position: absolute;
+}
+
+.completion-checkbox + label {
+  display: inline-block;
+  width: 20px;
+  height: 20px;
+  border: 2px solid #ddd;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.task-item:hover .completion-checkbox + label {
+  border-color: #4caf50;
+}
+
+.completion-checkbox:checked + label {
+  background-color: #4caf50;
+  border-color: #4caf50;
+}
+
+.completion-checkbox:checked + label::after {
+  content: '✓';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+/* Contenu principal */
+.task-content {
+  flex: 1;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.task-main-info {
+  flex: 1;
+}
+
+.task-title {
+  font-weight: 600;
+  color: #333;
+  margin: 0 0 8px 0;
+  font-size: 16px;
+  line-height: 1.3;
+}
+
+.task-description {
+  color: #666;
+  margin: 0 0 8px 0;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.task-creation-date {
+  font-size: 12px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Actions et statut */
+.task-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  min-width: 120px;
+}
+
+.task-status {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.task-status:not(.completed) {
+  background-color: #fff3e0;
+  color: #f57c00;
+}
+
+.task-status.completed {
+  background-color: #e8f5e8;
+  color: #2e7d32;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 8px;
+}
+
+.btn-edit, .btn-delete {
+  padding: 6px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-edit {
+  background-color: #2196f3;
+  color: white;
+}
+
+.btn-edit:hover {
+  background-color: #1976d2;
+  transform: scale(1.1);
+}
+
+.btn-delete {
+  background-color: #f44336;
+  color: white;
+}
+
+.btn-delete:hover {
+  background-color: #d32f2f;
+  transform: scale(1.1);
+}
+
+/* Modal d'édition */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+}
+
+.task-edit-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  width: 90%;
+  max-width: 500px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .task-content {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .task-actions {
+    flex-direction: row;
+    justify-content: space-between;
+    width: 100%;
+    align-items: center;
+  }
+
+  .task-item {
+    padding: 12px;
+  }
+}

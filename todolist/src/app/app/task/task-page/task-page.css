@@ -1,0 +1,195 @@
+.task-page {
+  width: 800px;
+  margin: 20px auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+  border-radius: 8px;
+  background-color: #fff;
+  position: relative; /* Nécessaire pour positionner le bouton flottant */
+  min-height: 500px; /* Hauteur minimale pour que le bouton soit bien positionné */
+}
+
+.task-page h2 {
+  margin-top: 0;
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.task-search {
+  flex: 3;
+  padding: 10px;
+  font-size: 16px;
+  border: 1px solid var(--primary-violet);
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.task-list-container {
+  width: 100%;
+  max-height: 320px; /* Hauteur pour environ 4 éléments */
+  overflow-y: auto;
+  border: 1px solid var(--primary-violet);
+  border-radius: 4px;
+  background-color: #f9f9f9;
+  margin-bottom: 10px;
+}
+
+.task-list {
+  padding: 0;
+  margin: 0;
+}
+
+.task-item {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  background-color: #fff;
+  transition: background-color 0.2s;
+}
+
+.task-item:last-child {
+  border-bottom: none;
+}
+
+.task-item:hover {
+  background-color: #f5f5f5;
+}
+
+.task-title {
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+
+.task-description {
+  font-size: 14px;
+  color: #666;
+}
+
+.no-task {
+  text-align: center;
+  padding: 20px;
+  color: #999;
+  font-style: italic;
+}
+
+/* Style de la barre de défilement */
+.task-list-container::-webkit-scrollbar {
+  width: 8px;
+}
+
+.task-list-container::-webkit-scrollbar-track {
+  background: #f1f1f1;
+  border-radius: 4px;
+}
+
+.task-list-container::-webkit-scrollbar-thumb {
+  background: #888;
+  border-radius: 4px;
+}
+
+.task-list-container::-webkit-scrollbar-thumb:hover {
+  background: #555;
+}
+
+/* Bouton flottant */
+.floating-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background-color: var(--primary-violet);
+  color: white;
+  border: none;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 1000;
+}
+
+.floating-btn:hover {
+  background-color: var(--primary-violet);
+  transform: scale(1.05);
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+}
+
+.floating-btn:active {
+  transform: scale(0.95);
+}
+
+.filters-row {
+  display: flex;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 20px;
+}
+
+.status-filter {
+  flex: 1;
+  padding: 10px;
+  font-size: 16px;
+  background-color: white;
+  cursor: pointer;
+  border: 1px solid var(--primary-violet);
+  border-radius: 4px;
+  box-sizing: border-box;
+  background-color: var(--primary-violet);
+  color: white;
+}
+
+
+
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+}
+
+.task-edit-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1001;
+  width: 90%;
+  max-width: 500px;
+}
+
+/* Responsive - ajustement pour les petits écrans */
+@media (max-width: 480px) {
+  .task-page {
+    width: 90%;
+    margin: 10px auto;
+  }
+
+  .floating-btn {
+    bottom: 20px;
+    right: 20px;
+    width: 50px;
+    height: 50px;
+  }
+
+  .filters-row {
+    flex-direction: column;
+    gap: 10px;
+    align-items: stretch; /* Repasse en stretch en colonne */
+  }
+
+  .task-search, .status-filter {
+    width: 100%;
+    flex: none;
+  }
+}
+
